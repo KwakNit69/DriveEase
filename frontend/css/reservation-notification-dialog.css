@@ -1,0 +1,73 @@
+.reservation-notification-dialog {
+  width: min(1120px, calc(100vw - 28px));
+  max-height: 92vh;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: #25372c;
+  box-shadow: 0 24px 72px #10251c55;
+}
+.reservation-notification-dialog::backdrop {
+  background: #10251c88;
+  backdrop-filter: blur(3px);
+}
+.reservation-notification-dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: #173e32;
+  color: #fff;
+}
+.reservation-notification-dialog-head p {
+  margin: 0 0 5px;
+  color: #dcebab;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+.reservation-notification-dialog-head h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.reservation-notification-dialog-head button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+}
+.reservation-notification-dialog-body {
+  padding: 22px;
+  overflow: auto;
+}
+.reservation-notification-dialog #reservation-detail-panel,
+.reservation-notification-dialog #reservation-actions {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+}
+.reservation-notification-dialog #reservation-actions {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid #dce7e0;
+}
+@media (max-width: 700px) {
+  .reservation-notification-dialog {
+    width: calc(100vw - 16px);
+    max-height: 95vh;
+  }
+  .reservation-notification-dialog-head {
+    padding: 16px;
+  }
+  .reservation-notification-dialog-body {
+    padding: 16px;
+  }
+}

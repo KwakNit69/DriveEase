@@ -1,0 +1,10 @@
+{
+  "first_name": "ALEX",
+  "last_name": "SAMPLE",
+  "date_of_birth": "1990-01-15",
+  "driver_license_no": "TEST-ONLY-0001",
+  "license_expiry": "2030-12-31",
+  "address": "123 SAMPLE STREET, TEST CITY",
+  "fixture_only": true,
+  "marking": "SAMPLE - NOT A VALID ID"
+}

@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Workspace · DriveEase</title>
+    <link rel="stylesheet" href="/DriveEase/frontend/css/workspace.css" />
+    <link rel="stylesheet" href="/DriveEase/frontend/css/polish.css?v=1" />
+    <link rel="stylesheet" href="/DriveEase/frontend/css/workspace-v2.css?v=2" />
+    <link rel="stylesheet" href="/DriveEase/frontend/css/reservation-details.css" />
+    <link rel="stylesheet" href="/DriveEase/frontend/css/rental-inspections.css" />
+    <link rel="stylesheet" href="/DriveEase/frontend/css/operational-insights.css" />
+    <link rel="stylesheet" href="/DriveEase/frontend/css/audit-events.css" />
+    <link
+      rel="stylesheet"
+      href="/DriveEase/frontend/css/final-workspace.css?v=notifications-hidden-fix1"
+    />
+    <link rel="stylesheet" href="/DriveEase/frontend/css/dashboard-analytics.css?v=1" />
+    <link rel="stylesheet" href="/DriveEase/frontend/css/vehicle-catalog.css?v=2" />
+    <link rel="stylesheet" href="/DriveEase/frontend/css/design-system.css?v=operations2" />
+  </head>
+
+  <body>
+    <aside
+      role="note"
+      style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 99999;
+        background: #172554;
+        color: white;
+        padding: 10px 16px;
+        text-align: center;
+        font: 13px system-ui;
+      "
+    >
+      DEMO ONLY · Shared test accounts · Data resets after inactivity/redeploy · Never enter real
+      personal or payment information.
+    </aside>
+    <aside class="sidebar">
+      <a class="brand" href="/DriveEase/frontend/workspace.html">DriveEase<span>.</span></a>
+      <p class="tagline">Rental management</p>
+      <div class="sidebar-label">WORKSPACE</div>
+      <label class="nav-search-label" for="module-search">Find a module</label
+      ><input id="module-search" type="search" placeholder="Search modules…" autocomplete="off" />
+      <nav id="nav" aria-label="Workspace modules"></nav>
+      <button id="logout" class="logout" type="button">Log out</button>
+    </aside>
+    <div class="main">
+      <div class="mobile-toolbar">
+        <button type="button" id="sidebar-toggle" aria-expanded="false" aria-controls="nav">
+          ☰ &nbsp; Menu</button
+        ><span>DriveEase Workspace</span>
+      </div>
+      <header>
+        <div>
+          <p class="eyebrow">DRIVEEASE WORKSPACE</p>
+          <h1 id="heading">Dashboard</h1>
+          <p id="intro">Your rental operations in one place.</p>
+        </div>
+        <div id="identity" class="identity"></div>
+      </header>
+      <div id="message" role="alert" hidden></div>
+      <div id="metrics" class="metrics"></div>
+      <section id="dashboard-analytics" aria-label="Dashboard analytics" hidden></section>
+      <section class="content">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">MANAGEMENT CONSOLE</p>
+            <h2 id="module-heading">Overview</h2>
+          </div>
+          <div class="section-tools">
+            <label for="record-search" class="visually-hidden">Search current table</label
+            ><input
+              id="record-search"
+              type="search"
+              placeholder="Search records…"
+              autocomplete="off"
+              aria-label="Search visible records"
+            /><button id="refresh" type="button">↻ Refresh</button>
+          </div>
+        </div>
+        <div id="results" aria-live="polite"></div>
+        <section id="settings-panel" hidden class="settings-panel">
+          <div class="settings-intro">
+            <h3>System settings</h3>
+            <p>Adjust the same core options available in the original administrator dashboard.</p>
+          </div>
+          <form id="settings-form" class="settings-form">
+            <label
+              >Company name
+              <input
+                name="company_name"
+                required
+                maxlength="120"
+                autocomplete="organization" /></label
+            ><label
+              >Currency
+              <select name="currency">
+                <option value="PHP">PHP — Philippine Peso</option>
+              </select></label
+            ><label
+              >Payment mode
+              <select name="payment_mode">
+                <option value="Counter Payment">Counter Payment</option>
+              </select></label
+            ><label
+              >Default reservation status
+              <select name="reservation_status">
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+              </select></label
+            ><label
+              >Security deposit (PHP, new bookings)<input
+                name="security_deposit"
+                type="number"
+                min="0"
+                max="1000000"
+                step="0.01"
+                required /></label
+            ><label
+              >Included mileage terms<textarea
+                name="included_mileage"
+                maxlength="2000"
+                required
+              ></textarea></label
+            ><label
+              >Fuel policy<textarea name="fuel_policy" maxlength="2000" required></textarea></label
+            ><label
+              >Cancellation policy<textarea
+                name="cancellation_policy"
+                maxlength="2000"
+                required
+              ></textarea>
+            </label>
+            <p class="settings-help">
+              Settings are saved to MySQL. Changes to defaults are only applied by workflows that
+              read these settings.
+            </p>
+            <button type="submit">Save settings</button>
+          </form>
+          <p id="settings-feedback" role="status" aria-live="polite"></p>
+        </section>
+        <section id="audit-panel" hidden aria-label="Activity audit log">
+          <h3>Activity history</h3>
+          <p class="audit-note">
+            Administrative audit trail. Sensitive document contents and passwords are never shown.
+          </p>
+          <div class="audit-controls">
+            <label
+              >Event type<select id="audit-entity">
+                <option value="">All events</option>
+                <option value="customer">Customer</option>
+                <option value="document">Document</option>
+                <option value="reservation">Reservation</option>
+                <option value="payment">Payment</option>
+                <option value="refund">Refund</option>
+              </select></label
+            ><button type="button" id="audit-refresh">Refresh history</button>
+          </div>
+          <p id="audit-feedback" role="status" aria-live="polite"></p>
+          <div class="audit-table-wrap">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>Who</th>
+                  <th>Action</th>
+                  <th>Record</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="audit-table"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="reservation-actions" hidden>
+          <h3>Rental workflow</h3>
+          <p id="reservation-workflow-guide">
+            Select a reservation to see the next permitted step.
+          </p>
+          <form id="reservation-status-form">
+            <label
+              >Reservation
+              <select name="reservation_id" id="reservation-action-id" required></select></label
+            ><label
+              >Next status
+              <select name="status" required></select></label
+            ><label
+              >Staff note
+              <textarea
+                name="note"
+                maxlength="500"
+                rows="2"
+                placeholder="Optional note; a reason is required for cancellation or rejection"
+              ></textarea></label
+            ><button type="submit">Update reservation</button>
+          </form>
+        </section>
+        <section id="operational-panel" hidden aria-label="Operational record details">
+          <div class="oi-header">
+            <h3 id="operational-title">Details</h3>
+            <button id="operational-close" type="button">Close details</button>
+          </div>
+          <p id="operational-feedback" class="oi-feedback" role="status"></p>
+          <div id="operational-content"></div>
+        </section>
+        <p id="table-search-status" class="search-status" aria-live="polite" hidden></p>
+        <section id="reservation-detail-panel" hidden aria-label="Reservation details">
+          <div class="rd-head">
+            <h3>Reservation details</h3>
+            <button id="rd-close" type="button">Close details</button>
+          </div>
+          <p id="rd-feedback" role="status" aria-live="polite"></p>
+          <div id="rd-summary" class="rd-grid"></div>
+          <div class="rd-columns">
+            <div>
+              <h4>Replacement history</h4>
+              <div class="rd-lifecycle">
+                <h4>Rental status timeline</h4>
+                <div id="rd-status-timeline" aria-live="polite"></div>
+              </div>
+              <div id="rd-history"></div>
+            </div>
+            <div>
+              <h4>Payment history</h4>
+              <div id="rd-payments"></div>
+            </div>
+          </div>
+          <section id="ri-panel" class="ri-panel" aria-label="Vehicle inspections">
+            <div class="ri-heading">
+              <div>
+                <h4>Vehicle inspections</h4>
+                <p class="ri-subtitle">
+                  Record the vehicle condition before handover and after return.
+                </p>
+              </div>
+            </div>
+            <div id="ri-feedback" role="status" aria-live="polite"></div>
+            <div id="ri-history" class="ri-history"></div>
+            <form id="ri-form" hidden enctype="multipart/form-data">
+              <h5 id="ri-form-title">Record inspection</h5>
+              <div class="ri-fields">
+                <label
+                  >Inspection stage<select name="inspection_type" id="ri-type" required>
+                    <option value="Checkout">Checkout (before handover)</option>
+                    <option value="Return">Return (after rental)</option>
+                  </select></label
+                ><label
+                  >Odometer (km)<input
+                    type="number"
+                    min="0"
+                    max="2000000"
+                    step="1"
+                    name="mileage_km"
+                    required /></label
+                ><label
+                  >Fuel level<select name="fuel_level" required>
+                    <option>Full</option>
+                    <option>3/4</option>
+                    <option>1/2</option>
+                    <option>1/4</option>
+                    <option>Empty</option>
+                  </select></label
+                ><label
+                  >Condition<select name="condition_rating" required>
+                    <option>Excellent</option>
+                    <option>Good</option>
+                    <option>Fair</option>
+                    <option>Damaged</option>
+                  </select></label
+                ><label
+                  >Damage observed?<select name="has_damage" required>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                  </select></label
+                ><label
+                  >Condition photo (required, max 5 MB)<input
+                    type="file"
+                    name="photo"
+                    required
+                    accept="image/jpeg,image/png,image/webp" /></label
+                ><label class="ri-wide"
+                  >Notes<textarea
+                    name="notes"
+                    maxlength="2000"
+                    rows="3"
+                    placeholder="Describe scratches, dents, accessories and vehicle condition"
+                  ></textarea>
+                </label>
+              </div>
+              <button type="submit" id="ri-save">Save inspection</button>
+            </form>
+          </section>
+          <section id="ra-panel" class="ra-panel" hidden>
+            <div class="ra-heading">
+              <div>
+                <h4>Return assessment</h4>
+                <p>Compare inspection readings and propose manual charges for review.</p>
+              </div>
+            </div>
+            <p id="ra-feedback" role="status" aria-live="polite"></p>
+            <div id="ra-summary"></div>
+            <form id="ra-form" hidden>
+              <div class="ra-fields">
+                <label
+                  >Excess mileage charge (₱)<input
+                    type="number"
+                    name="mileage_amount"
+                    min="0"
+                    max="1000000"
+                    step="0.01"
+                    value="0"
+                    required /></label
+                ><label
+                  >Fuel difference charge (₱)<input
+                    type="number"
+                    name="fuel_amount"
+                    min="0"
+                    max="1000000"
+                    step="0.01"
+                    value="0"
+                    required /></label
+                ><label
+                  >Vehicle damage charge (₱)<input
+                    type="number"
+                    name="damage_amount"
+                    min="0"
+                    max="1000000"
+                    step="0.01"
+                    value="0"
+                    required /></label
+                ><label class="ra-wide"
+                  >Reason and evidence notes<textarea
+                    name="notes"
+                    maxlength="2000"
+                    rows="3"
+                    placeholder="Explain charges and supporting inspection findings"
+                  ></textarea>
+                </label>
+              </div>
+              <button type="submit">Submit for approval</button>
+            </form>
+            <div id="ra-decision" hidden>
+              <label
+                >Administrator decision note<input
+                  id="ra-decision-note"
+                  maxlength="1000"
+                  placeholder="Optional explanation"
+              /></label>
+              <div class="ra-buttons">
+                <button id="ra-approve" type="button">Approve</button
+                ><button id="ra-reject" type="button" class="ra-secondary">Reject</button>
+              </div>
+            </div>
+            <p class="ra-disclaimer">
+              Approved assessments are recorded for review only. They do not automatically charge a
+              customer or modify the reservation total.
+            </p>
+          </section>
+          <div id="rd-actions" class="rd-actions"></div>
+          <section id="rd-proposal" hidden>
+            <h4>Offer a replacement vehicle</h4>
+            <form id="rd-proposal-form">
+              <label>Available replacement car<select id="rd-vehicle" required></select></label
+              ><label
+                >Reason for replacement<textarea
+                  id="rd-reason"
+                  required
+                  minlength="5"
+                  maxlength="500"
+                  rows="3"
+                ></textarea></label
+              ><button type="submit">Send replacement offer</button>
+            </form>
+          </section>
+        </section>
+        <section id="vehicle-manage-panel" hidden>
+          <h3>Manage vehicles</h3>
+          <label
+            >Select vehicle to edit
+            <select id="vehicle-edit">
+              <option value="">New vehicle</option>
+            </select></label
+          >
+          <form id="vehicle-manage-form">
+            <input type="hidden" name="vehicle_id" /><label
+              >Category
+              <select name="category_id" id="vehicle-category" required></select></label
+            ><label>Plate number <input name="plate_number" required maxlength="40" /></label
+            ><label>Vehicle name <input name="vehicle_name" required maxlength="180" /></label
+            ><label>Brand <input name="brand" maxlength="100" /></label
+            ><label>Model <input name="model" maxlength="100" /></label
+            ><label>Year <input name="year" type="number" min="1900" max="2100" /></label
+            ><label>Seats <input name="seats" type="number" min="1" max="100" /></label
+            ><label
+              >Daily rate
+              <input name="daily_rate" type="number" min="0" step="0.01" required /></label
+            ><label
+              >Transmission
+              <select name="transmission">
+                <option>Automatic</option>
+                <option>Manual</option>
+              </select></label
+            ><label
+              >Fuel type
+              <select name="fuel_type">
+                <option>Gasoline</option>
+                <option>Diesel</option>
+                <option>Hybrid</option>
+                <option>Electric</option>
+              </select></label
+            ><label
+              >Status
+              <select name="status">
+                <option>Available</option>
+                <option>Unavailable</option>
+                <option>Retired</option>
+                <option>Rented</option>
+                <option>Maintenance</option>
+              </select></label
+            ><label>Description <textarea name="description" maxlength="5000"></textarea></label>
+            <fieldset id="vehicle-clearance" hidden>
+              <legend>Administrator safety clearance</legend>
+              <p>
+                After repairs, select completed maintenance for this car and confirm your review.
+                Active rentals, returned-rental holds, and current maintenance must be resolved
+                first.
+              </p>
+              <label
+                >Completed maintenance evidence<select
+                  name="clearance_maintenance_id"
+                  disabled
+                ></select></label
+              ><label
+                >Clearance review note<textarea
+                  name="clearance_note"
+                  minlength="10"
+                  maxlength="500"
+                  disabled
+                ></textarea></label
+              ><label
+                ><input type="checkbox" name="clearance_confirmed" disabled /> I reviewed the repair
+                evidence and confirm this vehicle is roadworthy.</label
+              >
+            </fieldset>
+            <fieldset class="vehicle-photo-slots">
+              <legend>Vehicle photos</legend>
+              <p>
+                Optional front, side and interior views. JPG, PNG or WEBP; up to 2 MB each. The
+                front view is the cover photo.
+              </p>
+              <label
+                >Front photo
+                <input
+                  type="file"
+                  name="photo_front"
+                  accept="image/jpeg,image/png,image/webp" /><span
+                  class="vehicle-photo-preview"
+                ></span></label
+              ><label
+                >Side photo
+                <input
+                  type="file"
+                  name="photo_side"
+                  accept="image/jpeg,image/png,image/webp" /><span
+                  class="vehicle-photo-preview"
+                ></span></label
+              ><label
+                >Interior photo
+                <input
+                  type="file"
+                  name="photo_interior"
+                  accept="image/jpeg,image/png,image/webp" /><span
+                  class="vehicle-photo-preview"
+                ></span
+              ></label>
+            </fieldset>
+            <button type="submit">Save vehicle</button>
+          </form>
+          <p>
+            Rental and maintenance statuses are managed through their dedicated workflows. Use
+            Vehicle photos below to manage the catalog image.
+          </p>
+        </section>
+        <section id="vehicle-images-panel" hidden>
+          <h3>Vehicle photos</h3>
+          <p>
+            Upload a primary photo for an existing vehicle (JPG, PNG or WEBP; max 5 MB). Previous
+            photos stay in history.
+          </p>
+          <label
+            >Vehicle
+            <select id="vehicle-image-select"></select
+          ></label>
+          <form id="vehicle-image-form" enctype="multipart/form-data">
+            <label
+              >Choose photo
+              <input
+                type="file"
+                name="vehicle_image"
+                accept="image/jpeg,image/png,image/webp"
+                required /></label
+            ><button type="submit">Upload vehicle photo</button>
+          </form>
+          <p id="vehicle-image-feedback" role="status"></p>
+          <div id="vehicle-image-gallery" style="display: flex; flex-wrap: wrap; gap: 12px"></div>
+        </section>
+        <section id="maintenance-panel" hidden>
+          <h3>Vehicle maintenance</h3>
+          <p>
+            Maintenance dates include both the start and end day. Rentals and other maintenance
+            cannot overlap this period. Work in progress or overdue must be completed before the car
+            is released.
+          </p>
+          <label
+            >Edit existing record
+            <select id="maintenance-edit">
+              <option value="">New service record</option>
+            </select></label
+          >
+          <form id="maintenance-form">
+            <label
+              >Vehicle
+              <select name="vehicle_id" id="maintenance-vehicle" required></select></label
+            ><label>Service type <input name="service_type" required maxlength="150" /></label
+            ><label>Description <textarea name="description" maxlength="5000"></textarea></label
+            ><label
+              >Status
+              <select name="status">
+                <option>Pending</option>
+                <option>In Progress</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+              </select></label
+            ><label
+              >Cost
+              <input type="number" name="cost" min="0" step="0.01" value="0" required /></label
+            ><label>Scheduled date <input type="date" name="schedule_date" required /></label
+            ><label>Planned end date <input type="date" name="planned_end_date" required /></label
+            ><label>Completed date <input type="date" name="completed_date" /></label
+            ><input type="hidden" name="maintenance_id" value="" /><button type="submit">
+              Save maintenance
+            </button>
+          </form>
+        </section>
+        <section id="documents-panel" hidden>
+          <h3>Identity and rental documents</h3>
+          <p>
+            One pending or approved ID permits browsing; renting requires an approved driver license
+            and completed account details.
+          </p>
+          <div id="doc-feedback" role="status"></div>
+          <form id="doc-upload-form" enctype="multipart/form-data" hidden>
+            <label
+              >Document type
+              <select name="document_type" required>
+                <option>Valid ID</option>
+                <option>Driver License</option>
+                <option>Rental Agreement</option>
+                <option>Insurance</option>
+                <option>Proof of Payment</option>
+                <option>Other</option>
+              </select></label
+            ><label
+              >File (max 5 MB)
+              <input
+                type="file"
+                name="document"
+                accept=".pdf,.jpg,.jpeg,.png,.webp"
+                required /></label
+            ><button type="submit">Upload document</button>
+          </form>
+          <div id="doc-list"></div>
+        </section>
+        <section id="payment-manage-panel" hidden>
+          <h3>Record counter payment</h3>
+          <p>
+            Only authorized staff and administrators can record a payment against an approved
+            reservation.
+          </p>
+          <div id="payment-feedback" role="status"></div>
+          <form id="payment-manage-form">
+            <label
+              >Reservation
+              <select name="reservation_id" id="payment-reservation" required></select
+            ></label>
+            <p id="payment-balance"></p>
+            <label
+              >Amount (PHP)
+              <input name="amount" type="number" min="0.01" step="0.01" required /></label
+            ><label
+              >Payment method
+              <select name="payment_method" required>
+                <option>Cash</option>
+                <option>Card</option>
+                <option>Other</option>
+              </select></label
+            ><label
+              >Status
+              <select name="status" required>
+                <option>Paid</option>
+                <option>Pending</option>
+                <option>Cancelled</option>
+              </select></label
+            ><label>Payment date <input type="datetime-local" name="payment_date" /></label
+            ><label>Remarks <textarea name="remarks" maxlength="2000"></textarea></label
+            ><button type="submit">Record payment</button>
+          </form>
+        </section>
+        <section id="refunds-panel" hidden>
+          <h3>Manual refund requests</h3>
+          <p>
+            This ledger does not send money or reverse card charges. Staff can request a refund;
+            administrators may mark it completed only after externally returning the funds and
+            obtaining a transaction reference.
+          </p>
+          <div id="refund-feedback" role="status"></div>
+          <form id="refund-form">
+            <label
+              >Paid payment
+              <select name="payment_id" id="refund-payment" required></select></label
+            ><label
+              >Refund amount (PHP)
+              <input name="amount" type="number" min="0.01" step="0.01" required /></label
+            ><label
+              >Reason
+              <textarea name="reason" minlength="5" maxlength="500" required></textarea></label
+            ><button type="submit">Request refund</button>
+          </form>
+          <h3>Refund history</h3>
+          <div id="refund-list"></div>
+        </section>
+        <section id="accounts-panel" hidden>
+          <h3>Administrator account management</h3>
+          <p>Create or update user accounts. Only administrators can access this section.</p>
+          <div id="account-feedback" role="status"></div>
+          <label
+            >Edit account
+            <select id="account-edit"></select
+          ></label>
+          <form id="account-form">
+            <input type="hidden" name="user_id" /><label
+              >Role
+              <select id="account-role" name="role_id" required></select></label
+            ><label>First name <input name="first_name" required maxlength="100" /></label
+            ><label>Last name <input name="last_name" required maxlength="100" /></label
+            ><label>Email <input name="email" type="email" required /></label
+            ><label>Phone <input name="phone" maxlength="35" /></label
+            ><label
+              >Status
+              <select name="status">
+                <option>Active</option>
+                <option>Inactive</option>
+                <option>Suspended</option>
+              </select></label
+            ><label
+              >Password (required for new account)
+              <input name="password" type="password" minlength="8" autocomplete="new-password"
+            /></label>
+            <fieldset>
+              <legend>Staff information (required for staff role)</legend>
+              <label>Employee ID <input name="employee_id" /></label
+              ><label>Position <input name="position" /></label
+              ><label>Department <input name="department" /></label>
+            </fieldset>
+            <button type="submit">Save account</button>
+          </form>
+          <div id="account-list"></div>
+        </section>
+        <section id="profile-panel" hidden>
+          <h3>My customer profile</h3>
+          <p>
+            Manage your contact and license information. ID verification is handled separately in
+            Documents.
+          </p>
+          <div id="profile-feedback" role="status"></div>
+          <form id="profile-form">
+            <label>First name <input name="first_name" required maxlength="100" /></label
+            ><label>Last name <input name="last_name" required maxlength="100" /></label
+            ><label>Email <input name="email" disabled /></label
+            ><label>Phone <input name="phone" /></label
+            ><label>Address <input name="address" maxlength="500" /></label
+            ><label>Date of birth <input type="date" name="date_of_birth" /></label
+            ><label>Driver license number <input name="driver_license_no" /></label
+            ><label>License expiry <input type="date" name="license_expiry" /></label
+            ><label>Emergency contact <input name="emergency_contact" /></label
+            ><label
+              >Current password (required to change password)<input
+                name="current_password"
+                type="password"
+                autocomplete="current-password" /></label
+            ><label>New password <input type="password" name="new_password" minlength="8" /></label
+            ><label
+              >Confirm password
+              <input type="password" name="confirm_password" minlength="8" /></label
+            ><button type="submit">Save profile</button>
+          </form>
+        </section>
+        <section id="booking-panel" hidden class="booking-studio">
+          <div class="booking-heading">
+            <div>
+              <p class="booking-eyebrow">BOOK A VEHICLE</p>
+              <h3>Plan your next drive</h3>
+              <p>
+                Select your dates, check availability, and review the estimated rental cost before
+                confirming.
+              </p>
+            </div>
+            <span class="booking-step">01 / 02</span>
+          </div>
+          <form id="booking-form">
+            <label
+              >Vehicle
+              <select name="vehicle_id" id="booking-vehicle" required></select></label
+            ><label>Pick-up date <input type="datetime-local" name="pickup_date" required /></label
+            ><label
+              >Drop-off date <input type="datetime-local" name="dropoff_date" required /></label
+            ><label>Pick-up location <input name="pickup_location" maxlength="180" /></label
+            ><label>Drop-off location <input name="dropoff_location" maxlength="180" /></label>
+            <div class="booking-summary" id="booking-summary" role="status" aria-live="polite">
+              <div class="booking-summary-label">Estimated rental total</div>
+              <strong id="booking-total">Select dates to see an estimate</strong>
+              <p id="booking-detail">
+                We charge by started 24-hour rental periods. The final amount is confirmed by the
+                server.
+              </p>
+              <div id="booking-availability"></div>
+            </div>
+            <p class="settings-help">
+              Pricing uses started 24-hour periods. Full rental payment is required before release.
+              Security deposits are recorded separately; confirm the required deposit, mileage
+              allowance, fuel and cancellation terms with the counter before approval. Review the
+              current quote and rental terms before submitting. No automatic late or damage fee is
+              included in this estimate.
+            </p>
+            <div class="booking-actions">
+              <button type="button" id="booking-check">Check availability</button
+              ><button type="submit" id="booking-submit" disabled>Submit reservation</button>
+            </div>
+          </form>
+        </section>
+        <section id="notifications-panel" hidden>
+          <h3>My notifications</h3>
+          <div id="notification-feedback" role="status"></div>
+          <button id="notification-read-all" type="button">Mark all as read</button>
+          <div id="notification-list" aria-live="polite"></div>
+        </section>
+        <section id="reports-panel" hidden>
+          <h3>Reports and analytics</h3>
+          <p>Revenue counts only payments marked Paid. Reservation dates filter by pickup date.</p>
+          <form id="report-form">
+            <label
+              >Report
+              <select name="report">
+                <option value="overview">Overview</option>
+                <option value="revenue">Revenue</option>
+                <option value="reservations">Reservations</option>
+                <option value="fleet">Fleet</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="customers">Customers</option>
+              </select></label
+            ><label>From <input type="date" name="from" required /></label
+            ><label>To <input type="date" name="to" required /></label
+            ><button type="submit">Generate report</button>
+          </form>
+          <button type="button" id="report-csv">Download CSV</button>
+          <p id="report-feedback" role="status"></p>
+          <div id="report-results" aria-live="polite"></div>
+        </section>
+      </section>
+      <p class="footnote">DriveEase · Every journey, thoughtfully managed.</p>
+    </div>
+    <script src="/DriveEase/frontend/js/http.js?v=audit1"></script>
+    <script src="/DriveEase/frontend/js/audit-events.js" defer></script>
+    <script src="/DriveEase/frontend/js/settings.js" defer></script>
+    <script src="/DriveEase/frontend/js/booking-experience.js?v=operations1" defer></script>
+    <script src="/DriveEase/frontend/js/refunds.js" defer></script>
+    <script src="/DriveEase/frontend/js/vehicle-images.js" defer></script>
+    <script src="/DriveEase/frontend/js/vehicle-catalog.js?v=3"></script>
+    <script src="/DriveEase/frontend/js/accounts-profile.js?v=accounts-module1" defer></script>
+    <script
+      src="/DriveEase/frontend/js/notifications-reports.js?v=notifications-redesign4"
+      defer
+    ></script>
+    <script src="/DriveEase/frontend/js/workspace.js?v=staff-workflow1" defer></script>
+    <script src="/DriveEase/frontend/js/documents.js?v=audit1" defer></script>
+    <script src="/DriveEase/frontend/js/payments.js?v=fix20261031" defer></script>
+    <script src="/DriveEase/frontend/js/workspace-ui.js?v=3" defer></script>
+    <script src="/DriveEase/frontend/js/reservation-details.js?v=audit2" defer></script>
+    <script src="/DriveEase/frontend/js/rental-inspections.js?v=audit1" defer></script>
+    <script src="/DriveEase/frontend/js/operational-insights.js" defer></script>
+    <link rel="stylesheet" href="/DriveEase/frontend/css/return-assessment.css" />
+    <script src="/DriveEase/frontend/js/return-assessment.js?v=workflow4" defer></script>
+    <script src="/DriveEase/frontend/js/live-workspace.js?v=notifications-pageonly2" defer></script>
+    <script src="/DriveEase/frontend/js/dashboard-analytics.js?v=fix20261031" defer></script>
+    <script src="/DriveEase/frontend/js/design-system.js?v=workflow5" defer></script>
+    <script src="/DriveEase/frontend/js/rental-workflow.js?v=3" defer></script>
+    <script src="/DriveEase/frontend/js/receipts.js?v=1" defer></script>
+    <script src="/DriveEase/frontend/js/security.js?v=1" defer></script>
+    <script src="/DriveEase/frontend/js/rental-tools.js?v=fix20261031" defer></script>
+    <script src="/DriveEase/frontend/js/owner-queue.js?v=fix20261031" defer></script>
+  </body>
+</html>

@@ -1,0 +1,229 @@
+.reservation-form {
+  max-width: 900px;
+
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+
+  margin-bottom: 18px;
+
+  color: #526174;
+
+  text-decoration: none;
+
+  font-size: 13px;
+}
+
+.form-card {
+  background: white;
+
+  border: 1px solid #e7edf4;
+
+  border-radius: 12px;
+
+  padding: 25px;
+
+  box-shadow: 0 2px 8px rgba(20, 40, 70, 0.03);
+
+  margin-bottom: 20px;
+}
+
+.form-title {
+  margin-bottom: 22px;
+
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid #edf1f5;
+}
+
+.form-title h2 {
+  font-size: 20px;
+
+  margin-bottom: 5px;
+}
+
+.form-title p {
+  font-size: 13px;
+
+  color: #7b8798;
+}
+
+.form-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 18px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.form-group {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.form-group label {
+  font-size: 13px;
+
+  font-weight: 600;
+
+  color: #374151;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+
+  padding: 12px 13px;
+
+  border: 1px solid #dce3eb;
+
+  border-radius: 7px;
+
+  outline: none;
+
+  font-size: 13px;
+
+  background: white;
+}
+
+.form-input:focus,
+.form-select:focus {
+  border-color: #087cf0;
+}
+
+.date-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 150px;
+
+  gap: 8px;
+}
+
+.info-box {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 18px;
+
+  background: #f5f9ff;
+
+  border: 1px solid #dcecff;
+
+  border-radius: 9px;
+
+  margin-top: 5px;
+}
+
+.info-box span {
+  color: #6d7b8d;
+
+  font-size: 12px;
+}
+
+.info-box strong {
+  color: #172033;
+
+  font-size: 18px;
+}
+
+.counter-note {
+  background: #fff8e6;
+
+  border: 1px solid #f4d98a;
+
+  color: #7a5b00;
+
+  border-radius: 8px;
+
+  padding: 13px 15px;
+
+  font-size: 12px;
+
+  margin-top: 20px;
+}
+
+.error-box {
+  background: #fee2e2;
+
+  color: #b91c1c;
+
+  padding: 12px;
+
+  border-radius: 8px;
+
+  margin-bottom: 20px;
+
+  font-size: 13px;
+}
+
+.form-actions {
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 25px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #edf1f5;
+}
+
+.cancel-btn {
+  padding: 11px 18px;
+
+  border: 1px solid #dce3eb;
+
+  background: white;
+
+  color: #526174;
+
+  border-radius: 7px;
+
+  text-decoration: none;
+
+  font-size: 13px;
+}
+
+.save-btn {
+  border: none;
+
+  padding: 11px 20px;
+
+  border-radius: 7px;
+
+  background: #087cf0;
+
+  color: white;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: auto;
+  }
+
+  .date-grid {
+    grid-template-columns: 1fr;
+  }
+}

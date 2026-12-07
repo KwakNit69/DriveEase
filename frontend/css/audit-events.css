@@ -1,0 +1,47 @@
+.audit-controls {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.audit-controls label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+.audit-controls select {
+  min-width: 180px;
+  padding: 10px;
+  border: 1px solid #c9d9d0;
+  border-radius: 10px;
+  background: #fff;
+}
+.audit-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #dce8e0;
+  border-radius: 14px;
+}
+.audit-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+.audit-table th,
+.audit-table td {
+  padding: 13px 15px;
+  border-bottom: 1px solid #e4ece8;
+  text-align: left;
+  font-size: 0.9rem;
+}
+.audit-table th {
+  background: #eef5f0;
+  color: #244c3e;
+}
+.audit-table tbody tr:hover {
+  background: #f4f9f6;
+}
+.audit-note {
+  color: #526b5d;
+  font-size: 0.9rem;
+}

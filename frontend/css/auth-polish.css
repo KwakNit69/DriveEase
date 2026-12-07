@@ -1,0 +1,120 @@
+/* Standalone HTML login and registration redesign */
+:root {
+  --green: #0b7868;
+  --ink: #18372f;
+}
+body {
+  background: #f6f8f6;
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+.shell {
+  grid-template-columns: minmax(300px, 0.93fr) minmax(340px, 1.07fr);
+}
+.visual {
+  background:
+    radial-gradient(circle at 95% 15%, #42897865 0%, transparent 36%),
+    linear-gradient(145deg, #132e2c, #0e5148 70%, #126654);
+  position: relative;
+  overflow: hidden;
+}
+.visual:after {
+  content: "";
+  position: absolute;
+  width: min(55vw, 420px);
+  aspect-ratio: 1;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  right: -160px;
+  bottom: -160px;
+  box-shadow:
+    0 0 0 65px #ffffff09,
+    0 0 0 130px #ffffff07;
+  pointer-events: none;
+}
+.visual h1 {
+  font-weight: 800;
+  letter-spacing: -0.075em;
+}
+.visual p {
+  color: #d7eae4;
+}
+.panel {
+  padding: clamp(22px, 5vw, 70px);
+  background: #f7faf8;
+}
+.card {
+  width: min(100%, 480px);
+  box-shadow: 0 22px 70px #173b3212;
+  border: 1px solid #e4ede8;
+  border-radius: 24px;
+  padding: clamp(28px, 4vw, 48px);
+}
+.card h2 {
+  letter-spacing: -0.055em;
+  color: #17372f;
+  font-weight: 800;
+  font-size: clamp(27px, 3vw, 35px);
+}
+.sub {
+  color: #72837d;
+}
+.card input,
+.card select {
+  border: 1px solid #d4e2da;
+  border-radius: 11px;
+  min-height: 46px;
+  background: #fff;
+}
+.card input:focus,
+.card select:focus {
+  outline: none;
+  border-color: #119982;
+  box-shadow: 0 0 0 3px #14ad8f22;
+}
+.card button {
+  background: var(--green);
+  border-radius: 11px;
+  box-shadow: 0 8px 22px #0c826b22;
+  transition: background 0.15s;
+}
+.card button:hover {
+  background: #075e53;
+}
+.card a {
+  color: #0b7667;
+  font-weight: 650;
+}
+.card label {
+  color: #3c574e;
+}
+.notice {
+  border-radius: 11px;
+}
+@media (max-width: 780px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+  .visual {
+    min-height: 155px;
+    padding: 30px;
+  }
+  .visual h1 {
+    font-size: 40px;
+  }
+  .visual p {
+    font-size: 13px;
+    margin: 0;
+  }
+  .visual:after {
+    width: 170px;
+    right: -70px;
+    bottom: -80px;
+  }
+  .panel {
+    padding: 20px 16px;
+  }
+  .card {
+    padding: 26px;
+  }
+}

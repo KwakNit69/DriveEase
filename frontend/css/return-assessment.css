@@ -1,0 +1,91 @@
+.ra-panel {
+  margin: 20px 0;
+  padding: 22px;
+  border: 1px solid #dce7e0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 7px 25px #173f3220;
+  color: #20463c;
+}
+.ra-heading h4 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.ra-heading p,
+.ra-disclaimer {
+  font-size: 0.87rem;
+  color: #627b71;
+}
+.ra-panel .ra-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #e9efea;
+  padding: 9px 0;
+  font-size: 0.9rem;
+}
+.ra-line span {
+  color: #688076;
+}
+.ra-line strong {
+  text-align: right;
+}
+.ra-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin: 16px 0;
+}
+.ra-fields label,
+#ra-decision label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.ra-wide {
+  grid-column: 1/-1;
+}
+.ra-panel input,
+.ra-panel textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ceddd3;
+  border-radius: 10px;
+  font: inherit;
+  background: white;
+  color: #214136;
+}
+.ra-panel button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 17px;
+  background: #215d4d;
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+}
+.ra-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.ra-panel .ra-secondary {
+  background: #e9efeb;
+  color: #224d3e;
+}
+.ra-error {
+  color: #b03b37;
+}
+.ra-disclaimer {
+  margin-top: 16px;
+}
+@media (max-width: 640px) {
+  .ra-fields {
+    grid-template-columns: 1fr;
+  }
+  .ra-panel {
+    padding: 15px;
+  }
+}

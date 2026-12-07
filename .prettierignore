@@ -1,0 +1,6 @@
+# Third-party libraries and generated/runtime data
+/frontend/vendor/
+/backend/storage/
+/tests/.runtime/
+/Update Package/
+/.format-tools/

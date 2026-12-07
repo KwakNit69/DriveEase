@@ -1,0 +1,351 @@
+.page-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 22px;
+}
+
+.page-header h1 {
+  font-size: 25px;
+
+  margin-bottom: 5px;
+}
+
+.page-header p {
+  color: #7b8798;
+
+  font-size: 13px;
+}
+
+.primary-btn {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 11px 17px;
+
+  background: #087cf0;
+
+  color: white;
+
+  text-decoration: none;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+.primary-btn:hover {
+  background: #0668cb;
+}
+
+/* FILTER */
+
+.filter-card {
+  background: white;
+
+  border: 1px solid #e7edf4;
+
+  border-radius: 12px;
+
+  padding: 16px;
+
+  margin-bottom: 20px;
+}
+
+.filter-form {
+  display: grid;
+
+  grid-template-columns: 1fr 180px 180px auto;
+
+  gap: 10px;
+}
+
+.input {
+  width: 100%;
+
+  padding: 11px 13px;
+
+  border: 1px solid #dce3eb;
+
+  border-radius: 7px;
+
+  outline: none;
+
+  font-size: 13px;
+
+  background: white;
+}
+
+.input:focus {
+  border-color: #087cf0;
+}
+
+.filter-btn {
+  padding: 11px 18px;
+
+  border: none;
+
+  border-radius: 7px;
+
+  background: #123b67;
+
+  color: white;
+
+  cursor: pointer;
+
+  font-weight: 600;
+}
+
+.reset-btn {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 11px 16px;
+
+  border-radius: 7px;
+
+  border: 1px solid #dce3eb;
+
+  color: #526174;
+
+  text-decoration: none;
+
+  font-size: 13px;
+
+  background: white;
+}
+
+/* TABLE */
+
+.table-card {
+  background: white;
+
+  border: 1px solid #e7edf4;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  box-shadow: 0 2px 8px rgba(20, 40, 70, 0.03);
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+
+  min-width: 1000px;
+
+  border-collapse: collapse;
+}
+
+th {
+  background: #f8fafc;
+
+  color: #69778a;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  text-align: left;
+
+  padding: 14px 16px;
+
+  border-bottom: 1px solid #e7edf4;
+
+  text-transform: uppercase;
+}
+
+td {
+  padding: 14px 16px;
+
+  border-bottom: 1px solid #edf1f5;
+
+  font-size: 13px;
+
+  color: #39475a;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.reservation-number {
+  font-weight: 700;
+
+  color: #172033;
+}
+
+.customer-name {
+  font-weight: 600;
+
+  color: #172033;
+
+  margin-bottom: 3px;
+}
+
+.customer-email {
+  font-size: 11px;
+
+  color: #8a96a6;
+}
+
+.vehicle-name {
+  font-weight: 600;
+
+  color: #172033;
+
+  margin-bottom: 3px;
+}
+
+.plate {
+  font-size: 11px;
+
+  color: #8a96a6;
+}
+
+.date-range {
+  line-height: 1.6;
+
+  font-size: 12px;
+}
+
+.amount {
+  font-weight: 700;
+
+  color: #172033;
+}
+
+/* STATUS */
+
+.reservation-status {
+  display: inline-block;
+
+  padding: 5px 9px;
+
+  border-radius: 20px;
+
+  font-size: 10px;
+
+  font-weight: 700;
+}
+
+.status-pending {
+  background: #fff1cf;
+
+  color: #a16207;
+}
+
+.status-confirmed {
+  background: #dcfce7;
+
+  color: #15803d;
+}
+
+.status-for-release {
+  background: #e7dcff;
+
+  color: #6b3bb7;
+}
+
+.status-active {
+  background: #dceeff;
+
+  color: #1769aa;
+}
+
+.status-completed {
+  background: #e5e7eb;
+
+  color: #4b5563;
+}
+
+.status-cancelled {
+  background: #fee2e2;
+
+  color: #b91c1c;
+}
+
+/* ACTIONS */
+
+.actions {
+  display: flex;
+
+  gap: 6px;
+}
+
+.action-btn {
+  width: 31px;
+
+  height: 31px;
+
+  border-radius: 6px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-decoration: none;
+
+  border: 1px solid #dce3eb;
+
+  background: white;
+
+  color: #526174;
+
+  font-size: 13px;
+}
+
+.action-btn:hover {
+  background: #f3f7fb;
+}
+
+.empty-table {
+  padding: 65px 20px;
+
+  text-align: center;
+
+  color: #8a96a6;
+}
+
+.empty-table .icon {
+  font-size: 40px;
+
+  margin-bottom: 10px;
+}
+
+@media (max-width: 900px) {
+  .filter-form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-header {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 15px;
+  }
+
+  .filter-form {
+    grid-template-columns: 1fr;
+  }
+}

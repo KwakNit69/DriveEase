@@ -1,0 +1,220 @@
+.vehicle-dialog {
+  width: min(1040px, calc(100vw - 32px));
+  max-height: min(90vh, 960px);
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  color: #243b2e;
+  box-shadow: 0 24px 72px #10251c55;
+}
+.vehicle-dialog::backdrop {
+  background: #10251c88;
+  backdrop-filter: blur(3px);
+}
+.vehicle-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 26px 18px;
+  background: #173e32;
+  color: #fff;
+  border-bottom: 1px solid #d9e3dc;
+}
+.vehicle-dialog-header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+.vehicle-dialog-kicker {
+  margin: 0 0 5px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  color: #dcebab;
+}
+.vehicle-dialog-close {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.vehicle-dialog-close:hover,
+.vehicle-dialog-close:focus-visible {
+  background: #ffffff22;
+}
+.vehicle-dialog-body {
+  padding: 26px;
+  overflow: auto;
+}
+.vehicle-dialog #vehicle-manage-panel,
+.vehicle-dialog #vehicle-images-panel {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.vehicle-dialog #vehicle-images-panel {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid #dfe7e1;
+}
+.vehicle-dialog #vehicle-manage-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.vehicle-dialog #vehicle-manage-form > label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.vehicle-dialog #vehicle-manage-form input,
+.vehicle-dialog #vehicle-manage-form select,
+.vehicle-dialog #vehicle-manage-form textarea,
+.vehicle-dialog #vehicle-image-select,
+.vehicle-dialog #vehicle-image-form input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd8d0;
+  border-radius: 8px;
+  font: inherit;
+}
+.vehicle-dialog #vehicle-manage-form textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+.vehicle-dialog #vehicle-manage-form > label:has(textarea),
+.vehicle-dialog #vehicle-manage-form fieldset,
+.vehicle-dialog #vehicle-manage-form button {
+  grid-column: 1/-1;
+}
+.vehicle-dialog #vehicle-manage-form button,
+.vehicle-dialog #vehicle-image-form button {
+  justify-self: start;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 18px;
+  background: #245b43;
+  color: #fff;
+  font-weight: 750;
+  cursor: pointer;
+}
+.vehicle-dialog #vehicle-manage-form button:hover,
+.vehicle-dialog #vehicle-image-form button:hover {
+  background: #173e32;
+}
+.vehicle-dialog #vehicle-images-panel > label {
+  display: grid;
+  max-width: 420px;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.vehicle-dialog #vehicle-image-form {
+  margin-top: 16px;
+}
+.vehicle-dialog #vehicle-image-feedback {
+  min-height: 1.5em;
+  color: #356241;
+}
+.vehicle-dialog #vehicle-clearance {
+  grid-column: 1/-1;
+}
+.vehicle-dialog p {
+  color: #607168;
+}
+@media (max-width: 700px) {
+  .vehicle-dialog {
+    width: calc(100vw - 18px);
+    max-height: 94vh;
+  }
+  .vehicle-dialog-header {
+    padding: 18px;
+  }
+  .vehicle-dialog-body {
+    padding: 18px;
+  }
+  .vehicle-dialog #vehicle-manage-form {
+    grid-template-columns: 1fr;
+  }
+  .vehicle-dialog #vehicle-manage-form > label,
+  .vehicle-dialog #vehicle-manage-form fieldset,
+  .vehicle-dialog #vehicle-manage-form button {
+    grid-column: auto;
+  }
+}
+.vehicle-dialog #vehicle-images-panel > label {
+  display: none;
+}
+.vehicle-catalog-add {
+  margin-top: 16px;
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 15px;
+  background: #245b43;
+  color: #fff;
+  font-weight: 750;
+  cursor: pointer;
+}
+.vehicle-catalog-add:hover {
+  background: #173e32;
+}
+.vehicle-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vehicle-dialog-retire {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #f7c7c2;
+  border-radius: 9px;
+  padding: 9px 12px;
+  background: #fff7f6;
+  color: #b42318;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vehicle-dialog-retire svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vehicle-dialog-retire:hover,
+.vehicle-dialog-retire:focus-visible {
+  border-color: #e25b51;
+  background: #fee4e2;
+  color: #8f1c13;
+}
+.vehicle-dialog-retire:focus-visible {
+  outline: 3px solid #fbc4bd;
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  .vehicle-dialog-retire span {
+    display: none;
+  }
+  .vehicle-dialog-retire {
+    padding: 9px;
+  }
+  .vehicle-dialog-actions {
+    gap: 7px;
+  }
+}

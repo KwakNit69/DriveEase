@@ -1,0 +1,200 @@
+.notification-dialog {
+  width: min(500px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  color: #26382d;
+  box-shadow: 0 24px 72px #10251c55;
+}
+.notification-dialog::backdrop {
+  background: #10251c88;
+  backdrop-filter: blur(3px);
+}
+.notification-dialog-card {
+  padding: 28px;
+}
+.notification-dialog-kicker {
+  margin: 0 0 7px;
+  color: #5f8869;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+.notification-dialog h2 {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.25;
+}
+.notification-dialog .notification-message {
+  margin: 16px 0;
+  color: #536359;
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.notification-dialog time {
+  display: block;
+  color: #7a897e;
+  font-size: 12px;
+}
+.notification-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+.notification-dialog button {
+  border-radius: 8px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.notification-dialog .notification-later {
+  border: 1px solid #d8e2da;
+  background: #fff;
+  color: #536359;
+}
+.notification-dialog .notification-open,
+.notification-dialog .notification-acknowledge {
+  border: 0;
+  background: #245b43;
+  color: #fff;
+}
+.notification-dialog .notification-open {
+  margin-right: auto;
+}
+.notification-dialog .notification-count {
+  margin-top: 20px;
+  color: #7a897e;
+  font-size: 12px;
+}
+.notification-center-dialog {
+  width: min(700px, calc(100vw - 28px));
+  max-height: 88vh;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  color: #26382d;
+  box-shadow: 0 24px 72px #10251c55;
+}
+.notification-center-dialog::backdrop {
+  background: #10251c88;
+  backdrop-filter: blur(3px);
+}
+.notification-center-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  padding: 22px 25px;
+  background: #173e32;
+  color: #fff;
+}
+.notification-center-head p {
+  margin: 0 0 5px;
+  color: #dcebab;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+.notification-center-head h2 {
+  margin: 0;
+  font-size: 23px;
+}
+.notification-center-head button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+}
+.notification-center-body {
+  display: grid;
+  gap: 12px;
+  max-height: calc(88vh - 95px);
+  overflow: auto;
+  padding: 22px;
+}
+.notification-center-item {
+  padding: 17px;
+  border: 1px solid #dce7e0;
+  border-radius: 10px;
+  background: #fff;
+}
+.notification-center-item.is-unread {
+  border-left: 4px solid #4b8c60;
+  background: #f8fbf7;
+}
+.notification-center-item strong {
+  font-size: 15px;
+}
+.notification-center-item p {
+  margin: 8px 0;
+  color: #56665c;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.notification-center-item time {
+  color: #79877e;
+  font-size: 12px;
+}
+.notification-center-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 14px;
+}
+.notification-center-actions button {
+  border: 0;
+  border-radius: 7px;
+  padding: 8px 11px;
+  background: #245b43;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.notification-center-actions .notification-center-read {
+  background: #fff;
+  color: #526158;
+  border: 1px solid #d7e2d9;
+}
+.notification-center-error {
+  color: #9a3d31;
+}
+.doc-notification-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #dfe7e1;
+}
+.doc-notification-actions p {
+  width: 100%;
+  margin: 0;
+  color: #5e6d63;
+  font-size: 13px;
+}
+.doc-notification-actions button {
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: #245b43;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.doc-notification-actions button:last-child {
+  background: #fff;
+  color: #9a4b3c;
+  border: 1px solid #edcfc7;
+}

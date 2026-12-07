@@ -1,0 +1,290 @@
+/* DriveEase Clean UI v1 — presentation only, no changes to application logic. */
+:root {
+  --de-navy: #12243a;
+  --de-navy-2: #182e49;
+  --de-blue: #2563eb;
+  --de-blue-2: #3b82f6;
+  --de-sky: #eff6ff;
+  --de-bg: #f6f8fb;
+  --de-card: #fff;
+  --de-text: #17253b;
+  --de-muted: #64748b;
+  --de-border: #e5eaf1;
+  --de-shadow: 0 2px 12px rgba(23, 37, 59, 0.045);
+  --de-shadow-sm: 0 1px 6px rgba(23, 37, 59, 0.04);
+}
+html {
+  scroll-behavior: smooth;
+}
+body.admin-page {
+  background: #f6f8fb !important;
+  color: #17253b !important;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.5;
+}
+body.admin-page * {
+  box-sizing: border-box;
+}
+.admin-page .sidebar {
+  background: #15263d !important;
+  border-right: 1px solid #243a53 !important;
+  box-shadow: none !important;
+}
+.admin-page .sidebar-logo {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.admin-page .sidebar-logo .logo-image {
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+.admin-page .sidebar-user {
+  background: transparent !important;
+}
+.admin-page .sidebar-nav .nav-item {
+  border-radius: 9px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  min-height: 42px !important;
+  color: #bdcbdb !important;
+  transition:
+    background 0.16s,
+    color 0.16s !important;
+}
+.admin-page .sidebar-nav .nav-item:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  transform: none !important;
+  color: #fff !important;
+}
+.admin-page .sidebar-nav .nav-item.active {
+  background: #294b79 !important;
+  box-shadow: none !important;
+  color: white !important;
+}
+.admin-page .sidebar-bottom {
+  background: transparent !important;
+}
+.admin-page .nav-section-label {
+  font-size: 10px !important;
+  letter-spacing: 0.09em !important;
+  color: #8ba2bb !important;
+}
+.admin-globalbar {
+  background: #fff !important;
+  border-bottom: 1px solid #e5eaf1 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.global-search {
+  background: #f8fafc !important;
+  border: 1px solid #e6ebf2 !important;
+  border-radius: 10px !important;
+}
+.global-search:focus-within {
+  border-color: #93b4f4 !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08) !important;
+}
+.global-notification,
+.global-menu {
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+.global-avatar,
+.sidebar-user-avatar {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+  box-shadow: none !important;
+  border-radius: 10px !important;
+}
+.global-user strong {
+  color: #22324a !important;
+}
+.admin-page .main {
+  color: #17253b !important;
+}
+.admin-page .page-header {
+  margin-bottom: 22px !important;
+}
+.admin-page .page-header h1,
+.admin-page .page-header h2,
+.admin-page .dashboard-welcome h1 {
+  color: #17253b !important;
+  letter-spacing: -0.035em !important;
+  font-weight: 750 !important;
+}
+.admin-page .page-header p,
+.admin-page .dashboard-welcome p {
+  color: #64748b !important;
+}
+.admin-page .stat-card,
+.admin-page .panel,
+.admin-page .filter-card,
+.admin-page .vehicle-card,
+.admin-page .reservation-card,
+.admin-page .table-wrapper,
+.admin-page .form-card,
+.admin-page .content-card,
+.admin-page .info-card,
+.admin-page .setting-card {
+  background: #fff !important;
+  border: 1px solid #e6ebf2 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035) !important;
+  transform: none !important;
+}
+.admin-page .stat-card:hover,
+.admin-page .vehicle-card:hover,
+.admin-page .panel:hover {
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.07) !important;
+  transform: none !important;
+}
+.admin-page .stat-card {
+  min-height: unset !important;
+}
+.admin-page .stat-icon,
+.admin-page .quick-action-icon {
+  box-shadow: none !important;
+  border-radius: 11px !important;
+}
+.admin-page .panel-header {
+  border-bottom: 1px solid #edf1f5 !important;
+}
+.admin-page table {
+  border-collapse: collapse !important;
+  max-width: 100%;
+}
+.admin-page th {
+  font-size: 12px !important;
+  letter-spacing: 0.015em !important;
+  text-transform: none !important;
+  color: #64748b !important;
+  background: #f8fafc !important;
+  font-weight: 650 !important;
+}
+.admin-page td {
+  color: #334155 !important;
+}
+.admin-page th,
+.admin-page td {
+  border-bottom: 1px solid #edf1f5 !important;
+}
+.admin-page tr:hover td {
+  background: #fafcff !important;
+}
+.admin-page .table-wrapper {
+  overflow-x: auto !important;
+}
+.admin-page input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.admin-page select,
+.admin-page textarea {
+  border-radius: 9px !important;
+  border: 1px solid #dce4ee !important;
+  background: #fff !important;
+  color: #17253b !important;
+  box-shadow: none !important;
+  max-width: 100%;
+}
+.admin-page input:focus,
+.admin-page select:focus,
+.admin-page textarea:focus {
+  outline: none !important;
+  border-color: #6ea0ef !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.11) !important;
+}
+.admin-page label {
+  font-weight: 600 !important;
+  color: #334155 !important;
+}
+.admin-page .btn-primary,
+.admin-page button.btn-primary,
+.admin-page a.btn-primary {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  border-radius: 9px !important;
+  transition: background 0.15s ease !important;
+}
+.admin-page .btn-primary:hover {
+  background: #1d4ed8 !important;
+  transform: none !important;
+}
+.admin-page .btn-secondary,
+.admin-page a.btn-secondary {
+  background: #fff !important;
+  color: #334155 !important;
+  border: 1px solid #dce4ee !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+.admin-page .btn-secondary:hover {
+  background: #f8fafc !important;
+  transform: none !important;
+}
+.admin-page .status,
+.admin-page .status-pill,
+.admin-page .badge {
+  box-shadow: none !important;
+  border-radius: 999px !important;
+  font-weight: 650 !important;
+}
+.admin-page .flash-message {
+  border-radius: 10px !important;
+  box-shadow: var(--de-shadow) !important;
+}
+.customer-page .customer-hero {
+  background: linear-gradient(110deg, #19385c, #24568a) !important;
+  box-shadow: none !important;
+  border-radius: 16px !important;
+  min-height: 190px !important;
+}
+.customer-page .customer-hero:after {
+  opacity: 0.35 !important;
+}
+.customer-page .vehicle-card .vehicle-image img {
+  object-fit: cover !important;
+}
+.admin-page .empty-state {
+  border-radius: 14px !important;
+}
+@media (max-width: 760px) {
+  .admin-page .main {
+    padding: 18px 14px !important;
+  }
+  .admin-globalbar {
+    padding: 0 14px !important;
+  }
+  .global-search {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .global-user {
+    display: none !important;
+  }
+  .admin-page .page-header {
+    gap: 12px !important;
+  }
+  .admin-page .page-header h1 {
+    font-size: 24px !important;
+  }
+  .admin-page .stat-card,
+  .admin-page .panel {
+    border-radius: 12px !important;
+  }
+  .customer-page .customer-hero {
+    padding: 22px !important;
+    min-height: 160px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-page * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#173e32" />
+    <meta
+      name="description"
+      content="Access your DriveEase account to manage your car rental journey."
+    />
+    <title>Create account | DriveEase</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/DriveEase/frontend/assets/brand/driveease-icon.svg?v=1"
+    />
+    <link rel="stylesheet" href="/DriveEase/frontend/css/brand-public.css?v=1" />
+  </head>
+
+  <body class="auth-page auth-register">
+    <div class="auth-layout">
+      <aside class="auth-story">
+        <div class="auth-road" aria-hidden="true"></div>
+        <a class="brand-link" href="/DriveEase/frontend/index.html" aria-label="DriveEase home"
+          ><img
+            class="brand-logo"
+            src="/DriveEase/frontend/assets/brand/driveease-logo-light.svg"
+            alt="DriveEase"
+            width="232"
+            height="48"
+        /></a>
+        <div class="auth-story-copy">
+          <p class="eyebrow">Every journey, thoughtfully managed</p>
+          <h1>A little ease.<br />A lot of <em>possibility.</em></h1>
+          <p>Create your account and give your next journey a good beginning.</p>
+        </div>
+        <div class="auth-story-image">
+          <img
+            src="/DriveEase/frontend/assets/brand/coastal-drive.png"
+            alt="Illustrative SUV at a tropical coastal overlook"
+            width="1536"
+            height="1024"
+          />
+        </div>
+        <div class="auth-story-footer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="6" cy="5" r="2" />
+            <circle cx="18" cy="19" r="2" />
+            <path d="M6 7v8a4 4 0 0 0 4 4h6m-6-14h4a4 4 0 0 1 0 8h-2" /></svg
+          >A simpler way to your next drive.
+        </div>
+      </aside>
+      <main class="auth-main">
+        <a class="back-home" href="/DriveEase/frontend/index.html"
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 12H4m6-6-6 6 6 6" /></svg
+          >Back to home</a
+        >
+        <section class="auth-card">
+          <a class="auth-mobile-brand" href="/DriveEase/frontend/index.html"
+            ><img
+              class="brand-logo"
+              src="/DriveEase/frontend/assets/brand/driveease-logo.svg"
+              alt="DriveEase"
+              width="232"
+              height="48"
+          /></a>
+          <p class="form-kicker">Join DriveEase</p>
+          <h2>Create your account.</h2>
+          <p class="auth-subtitle">A few details, then you are on your way.</p>
+          <div class="notice" id="notice" role="alert" hidden></div>
+          <form id="register-form" method="post" action="/DriveEase/backend/api/auth/register.php">
+            <div class="two">
+              <div>
+                <label for="first_name">First name</label
+                ><input
+                  id="first_name"
+                  name="first_name"
+                  autocomplete="given-name"
+                  maxlength="100"
+                  placeholder="First name"
+                  required
+                />
+              </div>
+              <div>
+                <label for="last_name">Last name</label
+                ><input
+                  id="last_name"
+                  name="last_name"
+                  autocomplete="family-name"
+                  maxlength="100"
+                  placeholder="Last name"
+                  required
+                />
+              </div>
+            </div>
+            <label for="email">Email address</label
+            ><input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="150"
+              placeholder="you@example.com"
+              required
+            /><label for="phone"
+              >Phone number <span style="font-weight: 400; color: #839186">(optional)</span></label
+            ><input
+              id="phone"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              maxlength="30"
+              placeholder="Your contact number"
+            /><label for="password">Password (8+ characters)</label>
+            <div class="password-field">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                minlength="8"
+                maxlength="72"
+                autocomplete="new-password"
+                placeholder="Enter your password"
+                required
+              /><button
+                type="button"
+                class="password-toggle"
+                data-password="password"
+                aria-label="Show password (8+ characters)"
+                aria-pressed="false"
+                aria-controls="password"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <label for="confirm_password">Confirm password</label>
+            <div class="password-field">
+              <input
+                id="confirm_password"
+                name="confirm_password"
+                type="password"
+                minlength="8"
+                maxlength="72"
+                autocomplete="new-password"
+                placeholder="Repeat your password"
+                required
+              /><button
+                type="button"
+                class="password-toggle"
+                data-password="confirm_password"
+                aria-label="Show confirm password"
+                aria-pressed="false"
+                aria-controls="confirm_password"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <button class="btn btn-primary" type="submit">
+              Create account
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 12h15m-6-6 6 6-6 6" />
+              </svg>
+            </button>
+          </form>
+          <div class="auth-divider"></div>
+          <p class="auth-alternate">
+            Already have an account? <a href="/DriveEase/frontend/login.html">Sign in</a>
+          </p>
+          <p class="auth-help">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" />
+              <path d="m8 12 3 3 5-6" /></svg
+            >Your rental details, in one place.
+          </p>
+        </section>
+      </main>
+    </div>
+    <script src="/DriveEase/frontend/js/http.js?v=audit1"></script>
+    <script src="/DriveEase/frontend/js/auth.js?v=brand2" defer></script>
+    <script src="/DriveEase/frontend/js/brand-public.js?v=1" defer></script>
+  </body>
+</html>

@@ -1,0 +1,146 @@
+#operational-panel {
+  margin: 1.3rem 0;
+  padding: 1.4rem;
+  background: #fff;
+  border: 1px solid #dce7e1;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(18, 54, 41, 0.06);
+}
+#operational-panel[hidden] {
+  display: none !important;
+}
+.oi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.oi-header h3 {
+  margin: 0;
+  color: #183e34;
+}
+.oi-header button,
+.oi-customer-button,
+.oi-fleet-button {
+  border: 1px solid #c7dcd1;
+  background: #e8f5ef;
+  color: #185743;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.oi-header button:hover,
+.oi-customer-button:hover,
+.oi-fleet-button:hover {
+  background: #d2ebe0;
+}
+.oi-card {
+  padding: 1rem;
+  background: #f4f8f5;
+  border-radius: 12px;
+  margin: 1rem 0;
+}
+.oi-card h4 {
+  margin: 0 0 0.5rem;
+}
+.oi-card p {
+  margin: 0.35rem 0;
+}
+.oi-muted {
+  color: #607369;
+  font-size: 0.92rem;
+}
+.oi-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0.75rem 0 1.3rem;
+}
+.oi-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.oi-table-wrap th,
+.oi-table-wrap td {
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid #e7efea;
+  white-space: nowrap;
+}
+.oi-table-wrap th {
+  background: #f3f8f5;
+  color: #254e40;
+  text-transform: capitalize;
+}
+.oi-fleet-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0.5rem 0;
+}
+.oi-feedback {
+  color: #5b7166;
+}
+
+.oi-editor {
+  background: #f7faf8;
+  border: 1px solid #dce9e1;
+  border-radius: 16px;
+  padding: 1.2rem;
+  margin: 1rem 0;
+}
+.oi-editor h4 {
+  margin: 0 0 1rem;
+  color: #183e34;
+}
+.oi-edit-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+}
+.oi-edit-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: #315447;
+}
+.oi-edit-form input,
+.oi-edit-form select {
+  font: inherit;
+  font-weight: 400;
+  background: #fff;
+  border: 1px solid #cdded3;
+  border-radius: 10px;
+  padding: 0.7rem;
+  min-width: 0;
+  color: #183e34;
+}
+.oi-edit-form input:focus,
+.oi-edit-form select:focus {
+  outline: 2px solid #96cdb6;
+  outline-offset: 1px;
+}
+.oi-edit-form input:disabled,
+.oi-edit-form select:disabled {
+  background: #edf2ef;
+  color: #4b6256;
+}
+.oi-edit-form button {
+  align-self: end;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: #175b45;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.7rem 1.2rem;
+}
+.oi-edit-form button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}

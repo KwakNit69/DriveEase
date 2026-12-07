@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Explore vehicles · DriveEase</title>
+    <link rel="stylesheet" href="/DriveEase/frontend/css/vehicles.css?v=views1" />
+    <script src="/DriveEase/frontend/js/http.js?v=audit1"></script>
+    <script src="/DriveEase/frontend/js/vehicles.js?v=views1" defer></script>
+    <link rel="stylesheet" href="/DriveEase/frontend/css/design-system.css?v=brand1" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/DriveEase/frontend/assets/brand/driveease-icon.svg?v=1"
+    />
+    <meta name="theme-color" content="#173e32" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="/DriveEase/frontend/workspace.html" class="brand" aria-label="DriveEase workspace"
+        ><img
+          class="de-brand-logo"
+          src="/DriveEase/frontend/assets/brand/driveease-logo.svg"
+          alt="DriveEase"
+          width="232"
+          height="48"
+      /></a>
+      <nav aria-label="Account navigation">
+        <span id="account"></span>
+        <a class="back-link" href="/DriveEase/frontend/workspace.html">My workspace</a>
+        <button id="logout" type="button" class="signout">Sign out</button>
+      </nav>
+    </header>
+    <main class="catalog">
+      <div class="catalog-heading">
+        <div>
+          <p class="eyebrow">THE DRIVEEASE COLLECTION</p>
+          <h1>Find your next drive.</h1>
+          <p>
+            Explore available vehicles and compare daily rates. Choose a car to continue your
+            reservation in the secure workspace.
+          </p>
+        </div>
+        <form id="search-form" role="search">
+          <label for="q">Find a vehicle</label>
+          <div class="search-row">
+            <input
+              id="q"
+              name="q"
+              type="search"
+              placeholder="Search brand, model or name"
+              maxlength="80"
+              autocomplete="off"
+            /><button type="submit">Search</button>
+          </div>
+        </form>
+      </div>
+      <div id="message" class="feedback" role="status" aria-live="polite">Loading vehicles…</div>
+      <section id="vehicles" class="vehicle-list" aria-label="Available vehicles"></section>
+      <p class="footnote">
+        Availability depends on your selected pickup and return dates. Final rental prices and
+        eligibility are checked in the booking workspace.
+      </p>
+    </main>
+    <script src="/DriveEase/frontend/js/design-system.js?v=brand1" defer></script>
+  </body>
+</html>

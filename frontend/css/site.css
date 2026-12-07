@@ -1,0 +1,137 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    Segoe UI,
+    Arial,
+    sans-serif;
+  background: #f1f5f9;
+  color: #14233a;
+}
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(330px, 1fr);
+}
+.visual {
+  background: linear-gradient(145deg, #0a2340, #174e74);
+  color: #fff;
+  padding: clamp(2rem, 7vw, 6rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.visual h1 {
+  font-size: clamp(3rem, 7vw, 5rem);
+  letter-spacing: -0.055em;
+  margin: 0 0 1rem;
+}
+.visual p {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  max-width: 480px;
+  color: #d0e3f5;
+}
+.panel {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+.card {
+  width: min(100%, 470px);
+  background: white;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 24px;
+  box-shadow: 0 14px 55px #172b4d18;
+}
+h2 {
+  font-size: 1.8rem;
+  margin: 0 0 0.5rem;
+}
+.sub {
+  color: #64748b;
+  margin: 0 0 2rem;
+  line-height: 1.5;
+}
+label {
+  font-size: 0.91rem;
+  font-weight: 600;
+  display: block;
+  margin: 1rem 0 0.45rem;
+}
+input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font: inherit;
+}
+input:focus {
+  outline: 2px solid #5197dd;
+  outline-offset: 1px;
+}
+button {
+  background: #14517c;
+  border: 0;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  padding: 14px;
+  border-radius: 10px;
+  width: 100%;
+  cursor: pointer;
+  margin-top: 1.5rem;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.notice {
+  padding: 12px;
+  border-radius: 10px;
+  background: #fee2e2;
+  color: #991b1b;
+  margin: 1rem 0;
+}
+.notice.ok {
+  background: #dcfce7;
+  color: #166534;
+}
+.notice[hidden] {
+  display: none;
+}
+.small {
+  font-size: 0.91rem;
+  color: #64748b;
+  text-align: center;
+  margin-top: 1.25rem;
+}
+a {
+  color: #145b89;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 780px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+  .visual {
+    padding: 2rem;
+    min-height: 200px;
+  }
+  .visual h1 {
+    font-size: 2.7rem;
+  }
+  .visual p {
+    font-size: 1rem;
+  }
+  .panel {
+    padding: 1rem;
+  }
+}
