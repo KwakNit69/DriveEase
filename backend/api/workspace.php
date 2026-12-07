@@ -97,12 +97,10 @@ try {
     } else {
       $params = [];
     }
-    $sql .= <<<'SQL'
-      ORDER BY
-        (r.status IN ('Pending', 'Confirmed', 'For Release', 'Active', 'Returned')) DESC,
-        r.reservation_id DESC
-      LIMIT 300
-      SQL;
+    $sql .= "\nORDER BY
+      (r.status IN ('Pending', 'Confirmed', 'For Release', 'Active', 'Returned')) DESC,
+      r.reservation_id DESC
+      LIMIT 300";
     output(["items" => rows($pdo, $sql, $params)]);
   }
   if ($type === "vehicles") {
